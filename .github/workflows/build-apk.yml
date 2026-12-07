@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -11,6 +12,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Extract Android project
+        run: |
+          unzip -o EnglishEveryDay_AndroidProject-2.zip -d project
 
       - name: Set up JDK
         uses: actions/setup-java@v4
@@ -27,11 +32,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
+        working-directory: project/EnglishEveryDay_AndroidProject
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: EnglishEveryDay-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-          
+          path: project/EnglishEveryDay_AndroidProject/app/build/outputs/apk/debug/app-debug.apk
