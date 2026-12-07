@@ -18,6 +18,10 @@ jobs:
         run: |
           unzip -o EnglishEveryDay_AndroidProject-2.zip -d project
 
+      - name: Use latest app page
+        run: |
+          cp index.html project/EnglishEveryDay_AndroidProject/app/src/main/assets/index.html
+
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
